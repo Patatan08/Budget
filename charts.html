@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUDGET · CHARTS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="loader-wrapper" id="loader">
+        <div class="narcos-loader">
+            <div class="narcos-flash"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-text">CHARTS</div>
+            <div class="narcos-subtext">ANALYTICS</div>
+            <div class="narcos-progress">
+                <div class="narcos-progress-bar"></div>
+            </div>
+            <div class="narcos-counter">LOADING DATA 00:00:23</div>
+            <div class="narcos-noise"></div>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="header-left">
+                <h1>BUDGET<span>CTRL</span></h1>
+                <nav class="main-nav">
+                    <a href="index.html" class="nav-link">MAIN</a>
+                    <a href="charts.html" class="nav-link active">CHARTS</a>
+                </nav>
+            </div>
+            <div class="month-selector">
+                <button id="prevMonth">←</button>
+                <span id="currentMonth"></span>
+                <button id="nextMonth">→</button>
+            </div>
+        </header>
+        <div class="date-range-section">
+            <h2>DATE RANGE</h2>
+            <div class="date-range-inputs">
+                <div class="date-input-group">
+                    <label>FROM</label>
+                    <input type="date" id="dateFrom" class="date-input">
+                </div>
+                <div class="date-input-group">
+                    <label>TO</label>
+                    <input type="date" id="dateTo" class="date-input">
+                </div>
+                <button id="applyDateRange" class="date-range-btn">APPLY →</button>
+            </div>
+        </div>
+        <div class="period-summary">
+            <div class="period-card">
+                <div class="period-icon">TOTAL</div>
+                <div class="period-info">
+                    <h3>BALANCE</h3>
+                    <p id="periodBalance">0.00</p>
+                </div>
+            </div>
+            <div class="period-card">
+                <div class="period-icon">IN</div>
+                <div class="period-info">
+                    <h3>INCOME</h3>
+                    <p id="periodIncome">0.00</p>
+                </div>
+            </div>
+            <div class="period-card">
+                <div class="period-icon">OUT</div>
+                <div class="period-info">
+                    <h3>EXPENSES</h3>
+                    <p id="periodExpenses">0.00</p>
+                </div>
+            </div>
+            <div class="period-card">
+                <div class="period-icon">COUNT</div>
+                <div class="period-info">
+                    <h3>TRANSACTIONS</h3>
+                    <p id="periodCount">0</p>
+                </div>
+            </div>
+        </div>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>DAILY TRANSACTIONS</h3>
+                <div class="chart-container">
+                    <canvas id="dailyChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>EXPENSES BY CATEGORY</h3>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-legend" id="categoryLegend"></div>
+            </div>
+            <div class="chart-card">
+                <h3>INCOME VS EXPENSES</h3>
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <h3>CUMULATIVE BALANCE</h3>
+                <div class="chart-container">
+                    <canvas id="cumulativeChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="transactions-section">
+            <h2>PERIOD TRANSACTIONS</h2>
+            <div class="transactions-list" id="periodTransactionsList"></div>
+        </div>
+        <div class="export-section">
+            <button id="exportData" class="export-btn">EXPORT DATA →</button>
+        </div>
+
+        <hr>
+        <small>BUDGET CONTROL · ANALYTICS</small>
+    </div>
+
+    <script src="charts.js"></script>
+</body>
+</html>

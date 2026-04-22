@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUDGET · CTRL</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="loader-wrapper" id="loader">
+        <div class="narcos-loader">
+            <div class="narcos-flash"></div>
+            
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            <div class="narcos-stripe"></div>
+            
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            <div class="narcos-vertical-stripe"></div>
+            
+            <div class="narcos-text">BUDGET</div>
+            <div class="narcos-subtext">CONTROL</div>
+            
+            <div class="narcos-progress">
+                <div class="narcos-progress-bar"></div>
+            </div>
+            
+            <div class="narcos-counter">SYSTEM LOADING 00:00:23</div>
+            
+            <div class="narcos-noise"></div>
+        </div>
+    </div>
+<header>
+    <div class="header-left">
+        <h1>BUDGET<span>CTRL</span></h1>
+        <nav class="main-nav">
+            <a href="index.html" class="nav-link active">MAIN</a>
+            <a href="charts.html" class="nav-link">CHARTS</a>
+        </nav>
+    </div>
+    <div class="month-selector">
+        <button id="prevMonth">←</button>
+        <span id="currentMonth"></span>
+        <button id="nextMonth">→</button>
+    </div>
+</header>
+    <div class="app-container">
+        <header>
+            <h1>BUDGET<span>Control</span></h1>
+            <div class="month-selector">
+                <button id="prevMonth">←</button>
+                <span id="currentMonth"></span>
+                <button id="nextMonth">→</button>
+            </div>
+        </header>
+
+        <div class="balance-section">
+            <div class="balance-label">CURRENT BALANCE</div>
+            <div class="balance-amount" id="currentBalance">0.00<p></p></div>
+            <div class="balance-trend" id="balanceTrend">→ STABLE</div>
+        </div>
+
+        <div class="budget-section">
+            <h2>MASTER BUDGET</h2>
+            <div class="budget-input">
+                <input type="number" id="budgetInput" placeholder="enter amount" min="0" step="0.01">
+                <button id="saveBudgetBtn">SET</button>
+            </div>
+        </div>
+
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-icon">BUDGET</div>
+                <div class="card-info">
+                    <h3>TOTAL</h3>
+                    <p id="budgetAmount">0.00</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">EXPENSES</div>
+                <div class="card-info">
+                    <h3>OUT</h3>
+                    <p id="expensesAmount">0.00</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">INCOME</div>
+                <div class="card-info">
+                    <h3>IN</h3>
+                    <p id="incomeAmount">0.00</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-icon">REMAINING</div>
+                <div class="card-info">
+                    <h3>LEFT</h3>
+                    <p id="remainingAmount">0.00</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="progress-label">
+                <span>BUDGET USAGE</span>
+                <span id="budgetPercentage">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="budgetProgress"></div>
+            </div>
+        </div>
+
+        <div class="charts-section">
+            <h2>FINANCIAL OVERVIEW</h2>
+        <div class="charts-section">
+            <h2>FINANCIAL OVERVIEW</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <canvas id="expensesChart"></canvas>
+                    <div class="chart-legend" id="expensesLegend"></div>
+                </div>
+                <div class="chart-box">
+                    <canvas id="incomeChart"></canvas>
+                    <div class="chart-legend" id="incomeLegend"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="add-transaction-section">
+            <h2>NEW TRANSACTION</h2>
+            <form id="transactionForm">
+                <div class="form-row">
+                    <select id="transactionType" required>
+                        <option value="" disabled selected>TYPE</option>
+                        <option value="wydatek">EXPENSE</option>
+                        <option value="przychod">INCOME</option>
+                    </select>
+                    
+                    <input type="number" id="transactionAmount" placeholder="AMOUNT" min="0" step="0.01" required>
+                </div>
+                
+                <div class="form-row">
+                    <input type="date" id="transactionDate" required>
+                    <input type="text" id="transactionDescription" placeholder="DESCRIPTION">
+                </div>
+                
+                <button type="submit" id="addTransactionBtn">ADD TRANSACTION →</button>
+            </form>
+        </div>
+
+        <div class="transactions-section">
+            <h2>HISTORY</h2>
+            <div class="transactions-list" id="transactionsList"></div>
+        </div>
+
+        <hr>
+        <small>BUDGET CONTROL · MINIMAL EDITION</small>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
